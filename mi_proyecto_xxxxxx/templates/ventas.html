@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-receipt"></i> Historial de Ventas</h2>
+<table class="table table-striped bg-white shadow-sm">
+    <thead class="table-warning">
+        <tr>
+            <th>ID Orden</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th>ID Cliente</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for v in ventas %}
+        <tr>
+            <td>{{ v.id_orden }}</td>
+            <td>{{ v.fecha }}</td>
+            <td>${{ "%.2f"|format(v.total) }}</td>
+            <td>{{ v.id_cliente }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center">No hay ventas registradas.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

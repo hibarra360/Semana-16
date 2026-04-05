@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h3>Agregar Nuevo Producto</h3>
+        <form method="POST">
+            {{ form.hidden_tag() }} <div class="mb-3">
+                <label>Nombre del Producto</label>
+                {{ form.nombre(class="form-control") }}
+            </div>
+            <div class="mb-3">
+                <label>Precio</label>
+                {{ form.precio(class="form-control") }}
+            </div>
+            <div class="mb-3">
+                <label>Stock Inicial</label>
+                {{ form.stock(class="form-control") }}
+            </div>
+            <button type="submit" class="btn btn-success">Guardar en Inventario</button>
+            <a href="{{ url_for('listar_productos') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
